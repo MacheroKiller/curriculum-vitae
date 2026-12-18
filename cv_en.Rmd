@@ -6,11 +6,11 @@ position: "Systems and Computer Engineering"
 phone: "+57 3244972472"
 email: "stevan1533@gmail.com"
 github: "MacheroKiller"
-date: "`r format(Sys.time(), '%B %Y')`"
+date: "`r paste(month.name[as.integer(format(Sys.Date(), '%m'))], format(Sys.Date(), '%Y'))`"
 #headcolor: "414141"
-aboutme: "Software Engineer with experience developing backend and frontend applications in production environments using Spring Boot, Angular, and relational databases. As a personal initiative, I build AI-powered automation tools by integrating locally hosted large language models (LLMs) into real-world workflows, and maintain production-ready applications such as bots and command-line tools supported by CI/CD pipelines. Comfortable working in Linux environments (daily Arch Linux user), with a strong focus on building maintainable, scalable, and well-documented software."
+aboutme: "Software Engineer with experience developing backend and frontend applications in production environments using Spring Boot, Angular, and relational databases. As a personal initiative, I run a self-hosted portfolio ecosystem and a WhatsApp bot available 24/7, both shipped through CI/CD pipelines in GitHub Actions, and build automation tools that integrate large language models, including locally hosted ones, into real-world workflows. Comfortable working in Linux environments (daily Arch Linux user), with a strong focus on building maintainable, scalable, and well-documented software."
 lang: en
-docname: "Hoja de Vida"
+docname: "Curriculum Vitae"
 output: vitae::awesomecv
 ---
 
@@ -68,14 +68,13 @@ education %>%
 # Projects
 
 ```{r projects}
+# vitae does not turn Markdown links into LaTeX inside entries, so build the link directly (raw LaTeX: .protect = FALSE)
 projects %>%
-  mutate(name = sprintf("[%s](%s)", name, url)) %>%
+  mutate(name = sprintf("\\href{%s}{%s}", url, name)) %>%
   detailed_entries(
     with = name,
     when = year,
     why = details,
+    .protect = FALSE
   )
 ```
-
-
-

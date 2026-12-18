@@ -1,0 +1,80 @@
+---
+name: "Amin Esteban"
+surname: "Barbosa Vargas"
+address: "Cartagena, Colombia"
+position: "Ingeniería de Sistemas"
+phone: "+57 3244972472"
+email: "stevan1533@gmail.com"
+github: "MacheroKiller"
+date: "`r paste(c('enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre')[as.integer(format(Sys.Date(), '%m'))], format(Sys.Date(), '%Y'))`"
+#headcolor: "414141"
+aboutme: "Ingeniero de software con experiencia desarrollando aplicaciones backend y frontend en entornos productivos con Spring Boot, Angular y bases de datos relacionales. Por iniciativa propia mantengo un ecosistema de portafolio autoalojado y un bot de WhatsApp disponible 24/7, ambos desplegados con pipelines de CI/CD en GitHub Actions, y desarrollo herramientas de automatización que integran modelos de lenguaje, incluidos modelos locales, en flujos de trabajo reales. Cómodo en entornos Linux (usuario diario de Arch Linux), con foco en software mantenible, escalable y bien documentado."
+lang: es
+docname: "Hoja de Vida"
+output: vitae::awesomecv
+---
+
+```{r setup, include=FALSE}
+require(vitae)
+require(xfun)
+require(magrittr)
+require(dplyr)
+require(tibble)
+
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+
+source("data/data_es.R")
+```
+
+
+# Experiencia profesional
+
+```{r work}
+work %>%
+  detailed_entries(
+    with = company,
+    what = role,
+    when = dates,
+    where = location,
+    why = details,
+  )
+```
+
+
+# Habilidades
+
+```{r skills}
+skills %>%
+  detailed_entries(
+    with = area,
+    what = skills,
+  )
+```
+
+
+# Educación
+
+```{r education}
+education %>%
+  detailed_entries(
+    with = uni,
+    what = degree,
+    when = dates,
+    where = location,
+    why = details,
+  )
+```
+
+# Proyectos
+
+```{r projects}
+# vitae no convierte los enlaces Markdown a LaTeX dentro de las entradas; se arma el enlace directamente (sin escapar el texto: .protect = FALSE)
+projects %>%
+  mutate(name = sprintf("\\href{%s}{%s}", url, name)) %>%
+  detailed_entries(
+    with = name,
+    when = year,
+    why = details,
+    .protect = FALSE
+  )
+```

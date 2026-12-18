@@ -1,7 +1,7 @@
 work <- tibble::tribble(
   ~company, ~role, ~location, ~dates, ~details,
 
-  "Universidad Industrial de Santander",
+  "Universidad Industrial de Santander (División de TIC)",
   "Desarrollador de Software (anteriormente Auxiliar de Sistemas)",
   "Bucaramanga, Colombia",
   "Enero 2022 - Presente",
@@ -11,22 +11,24 @@ work <- tibble::tribble(
     "Aplicación de principios de responsabilidad única y utilidades reutilizables para reducir duplicación de código, junto con validaciones en backend independientes de las validaciones del frontend.",
     "Desarrollo de interfaces en Angular para el área de Recaudos, procesando y validando información de más de 5.000 estudiantes, sin incidencias reportadas en soporte pese a los cambios recurrentes de requerimientos.",
     "Diseño y publicación de componentes y servicios transversales en una librería interna de la universidad, disponible para todos los frontends de la institución, adoptando funcionalidades modernas de Angular (Signals, resolvers de router) en su implementación.",
-    "Atención y resolución de incidencias mediante análisis de causa raíz, corrección de errores y despliegue de soluciones para garantizar la continuidad operativa de los sistemas."
+    "Atención y resolución de incidencias mediante análisis de causa raíz, corrección de errores y despliegue de soluciones para garantizar la continuidad operativa de los sistemas.",
+    "Desarrollo de extremo a extremo (Oracle PL/SQL, Spring Boot y Angular) del flujo de aprobación de reservas presupuestales del sistema Financiero: bandejas por rol configuradas desde base de datos, donde cada responsable recibe las solicitudes, y una pantalla de revisión para aprobar, devolver o rechazar cada contrato. En el backend, una máquina de estados calcula la acción final por rol y rechaza peticiones inconsistentes, con cambios de estado en una sola transacción; ambos roles reutilizan la misma consulta, endpoint y pantalla, y la configuración se despliega con scripts idempotentes."
   )
 )
 
 skills <- tibble::tribble(
   ~area, ~skills,
   "Idiomas", "Español (nativo), Inglés (avanzado).",
-  "Lenguajes de programación", "C++, Python, Rust, Java, Bash, TypeScript, JavaScript.",
-  "Sistemas operativos", "Windows, Linux (Debian, Ubuntu, Arch Linux).",
-  "Contenedores", "Docker.",
-  "Bases de datos", "PostgreSQL, MySQL, Oracle.",
-  "DevOps", "GitHub Actions, GitLab CI/CD.",
-  "Nube", "Amazon Web Services (AWS).",
-  "Frameworks de Java", "Spring Boot.",
-  "Frameworks de TypeScript", "Angular, Next.js.",
-  "Otros", "Git, LaTeX, REST APIs, Sockets."
+  "Lenguajes de programación", "Java, TypeScript, JavaScript, Python, Rust, Bash.",
+  "Sistemas operativos", "Linux (Arch, Debian, Ubuntu), Windows.",
+  "Contenedores", "Docker, Docker Compose.",
+  "Bases de datos", "PostgreSQL, MySQL, Oracle (PL/SQL), MongoDB.",
+  "DevOps", "GitHub Actions, GitLab CI/CD, Tailscale, Cloudflare Tunnel.",
+  "Observabilidad", "Prometheus, Grafana, Loki.",
+  "Frameworks de Java", "Spring Boot, Flyway.",
+  "Frameworks de TypeScript", "Angular, Nx, Bun.",
+  "IA / LLM", "Ollama (modelos locales), APIs de Gemini y OpenAI.",
+  "Otros", "Git, LaTeX, APIs REST."
 )
 
 education <- tibble::tribble(
@@ -48,9 +50,10 @@ projects <- tibble::tribble(
   "https://github.com/MacheroKiller/mephisto-hub",
   "2026",
   list(
-    "Portafolio personal construido como un ecosistema de aplicaciones independientes, con un Hub central que actúa como registro y punto de entrada hacia cada proyecto satélite.",
-    "Monorepo en Nx con Angular en el frontend, consumiendo una librería interna de diseño compartida entre el Hub y sus proyectos satélite.",
-    "Infraestructura autogestionada en un servidor propio (Raspberry Pi 5), con despliegue vía Cloudflare Tunnel, CI/CD en GitHub Actions y observabilidad con Prometheus/Grafana/Loki."
+    "Portafolio personal construido como un ecosistema de aplicaciones independientes, con un Hub central que actúa como registro y punto de entrada hacia cada proyecto satélite (el primero, TeamFlow, en desarrollo).",
+    "Monorepo en Nx con Angular (standalone, signals, zoneless) y Angular Material (tema M3), con una librería de diseño compartida entre el Hub y sus proyectos satélite; el rediseño visual del Hub está en curso.",
+    "Backends independientes en Spring Boot (Java 21) con PostgreSQL, migraciones con Flyway y autenticación JWT, cada uno con su propio pipeline de despliegue.",
+    "Infraestructura autogestionada en un servidor propio (Raspberry Pi 5): imágenes linux/arm64 construidas en GitHub Actions y desplegadas vía Tailscale, acceso público por Cloudflare Tunnel sin abrir puertos, observabilidad con Prometheus/Grafana/Loki y backups diarios de PostgreSQL con restauración probada."
   ),
 
   "stark-bot",
@@ -58,15 +61,25 @@ projects <- tibble::tribble(
   "2026",
   list(
     "Bot de WhatsApp construido con Baileys y Bun, con persistencia en MongoDB (driver nativo) y sistema de comandos extensible.",
-    "Gestión de roles de administrador sincronizada en tiempo real, con control de acceso centralizado sobre comandos sensibles.",
-    "Contenerizado con Docker y desplegado en producción 24/7 en Railway, con pipeline de CI en GitHub Actions (type-checking estricto y suite de tests) en cada push."
+    "Control de acceso por niveles: propietarios definidos solo por variable de entorno, administradores sincronizados en tiempo real, grupos nuevos sujetos a aprobación y configuración de comandos por grupo y global.",
+    "Resúmenes semanales por grupo generados con LLM, con proveedores intercambiables (Gemini, OpenAI o APIs compatibles) y mensajes guardados solo en grupos que lo activan, con expiración a los 14 días.",
+    "Contenerizado con Docker y desplegado 24/7 en Railway, con CI en GitHub Actions (type-checking estricto y 442 tests con el runner de Bun) en cada push y pull request a main."
+  ),
+
+  "Shiori",
+  "https://github.com/MacheroKiller/shiori",
+  "2026",
+  list(
+    "Servicio asíncrono en Rust (Tokio) que rastrea nuevos lanzamientos de anime y notifica por Telegram solo los no reportados antes; proyecto de aprendizaje en desarrollo.",
+    "Persistencia en PostgreSQL con SQLx y una cola de notificaciones en base de datos procesada por un worker con reintentos ante límites de tasa y errores de red.",
+    "Arranque dividido en configuración, inyección de dependencias y un runner que orquesta los ciclos concurrentes de sincronización y notificación."
   ),
 
   "sprint-reporter",
   "https://github.com/MacheroKiller/sprint-reporter",
   "2026",
   list(
-    "CLI en Python que se conecta a la API de Taiga y sintetiza historias de usuario de un sprint en un reporte de avance, usando un modelo de lenguaje corriendo localmente vía Ollama.",
+    "CLI en Python que se conecta a la API de Taiga y sintetiza las historias de usuario de un rango de sprints en un reporte de avance, usando por defecto un modelo de lenguaje local vía Ollama (Gemini como proveedor opcional).",
     "Diseño de pipeline sin dependencia de APIs de pago en la nube, con limpieza de contenido para optimizar el contexto enviado al modelo."
   )
 )

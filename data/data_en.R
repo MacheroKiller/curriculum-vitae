@@ -1,7 +1,7 @@
 work <- tibble::tribble(
   ~company, ~role, ~location, ~dates, ~details,
 
-  "Industrial University of Santander",
+  "Industrial University of Santander (ICT Division)",
   "Software Developer (formerly Systems Assistant)",
   "Bucaramanga, Colombia",
   "January 2022 - Present",
@@ -11,23 +11,25 @@ work <- tibble::tribble(
     "Designed database models and developed REST APIs using Spring Boot for the SIVIE and Financial Management systems, including paginated endpoints capable of serving more than 10,000 records in under five seconds.",
     "Applied the Single Responsibility Principle and reusable utilities to reduce code duplication while implementing backend validations independent from frontend validation logic.",
     "Developed Angular applications for the Student Payments department, processing and validating information for more than 5,000 students with zero support incidents despite frequent business requirement changes.",
-    "Designed and published reusable Angular components and shared services in the university's internal component library, leveraging modern Angular features such as Signals and Router Resolvers.",
-    "Investigated and resolved production incidents through root cause analysis, bug fixes, and controlled deployments to ensure system reliability and operational continuity."
+    "Designed and published reusable Angular components and shared services in the university's internal component library, available to every frontend at the institution, leveraging modern Angular features such as Signals and Router Resolvers.",
+    "Investigated and resolved production incidents through root cause analysis, bug fixes, and controlled deployments to ensure system reliability and operational continuity.",
+    "Built the budget reservation approval flow of the Financial system end to end (Oracle PL/SQL, Spring Boot and Angular): role-based inboxes configured from the database where each reviewer receives the requests, and a review screen to approve, return or reject each contract. In the backend, a state machine computes the final action per role and rejects inconsistent requests, with state changes in a single transaction; both roles reuse the same query, endpoint and screen, and the configuration ships through idempotent scripts."
   )
 )
 
 skills <- tibble::tribble(
   ~area, ~skills,
   "Languages", "Spanish (Native), English (Advanced).",
-  "Programming Languages", "Java, TypeScript, JavaScript, Python, Bash, Rust, C++.",
+  "Programming Languages", "Java, TypeScript, JavaScript, Python, Rust, Bash.",
   "Operating Systems", "Linux (Arch, Debian, Ubuntu), Windows.",
-  "Containers", "Docker.",
-  "Databases", "PostgreSQL, MySQL, SQLite, Oracle Database.",
-  "DevOps", "GitHub Actions, GitLab CI/CD.",
-  "Cloud", "Amazon Web Services (AWS), Oracle Cloud Infrastructure (OCI).",
-  "Java Frameworks", "Spring Boot.",
-  "TypeScript Frameworks", "Angular, Next.js.",
-  "Other", "Git, LaTeX, REST APIs, Sockets."
+  "Containers", "Docker, Docker Compose.",
+  "Databases", "PostgreSQL, MySQL, Oracle Database (PL/SQL), MongoDB.",
+  "DevOps", "GitHub Actions, GitLab CI/CD, Tailscale, Cloudflare Tunnel.",
+  "Observability", "Prometheus, Grafana, Loki.",
+  "Java Frameworks", "Spring Boot, Flyway.",
+  "TypeScript Frameworks", "Angular, Nx, Bun.",
+  "AI / LLM", "Ollama (local models), Gemini and OpenAI APIs.",
+  "Other", "Git, LaTeX, REST APIs."
 )
 
 education <- tibble::tribble(
@@ -50,27 +52,36 @@ projects <- tibble::tribble(
   "https://github.com/MacheroKiller/mephisto-hub",
   "2026",
   list(
-    "Personal portfolio built as an ecosystem of independent applications, with a central Hub acting as a registry and entry point to each satellite project.",
-    "Nx monorepo with Angular on the frontend, consuming an internal design system library shared between the Hub and its satellite projects.",
-    "Self-managed infrastructure on a personal server (Raspberry Pi 5), deployed via Cloudflare Tunnel, with CI/CD in GitHub Actions and observability through Prometheus/Grafana/Loki."
+    "Personal portfolio built as an ecosystem of independent applications, with a central Hub acting as a registry and entry point to each satellite project (the first one, TeamFlow, in development).",
+    "Nx monorepo with Angular (standalone, signals, zoneless) and Angular Material (M3 theme), sharing a design system library between the Hub and its satellite projects; the Hub's visual redesign is in progress.",
+    "Independent Spring Boot (Java 21) backends with PostgreSQL, Flyway migrations and JWT authentication, each with its own deployment pipeline.",
+    "Self-managed infrastructure on a personal server (Raspberry Pi 5): linux/arm64 images built in GitHub Actions and deployed over Tailscale, public access through Cloudflare Tunnel with no open ports, observability with Prometheus/Grafana/Loki, and daily PostgreSQL backups with tested restores."
   ),
 
   "stark-bot",
   "https://github.com/MacheroKiller/stark-bot",
   "2026",
-
   list(
     "WhatsApp bot built with Baileys and Bun, using the native MongoDB driver and an extensible command architecture.",
-    "Implemented real-time administrator role synchronization with centralized access control for privileged commands.",
-    "Containerized with Docker and deployed to Railway for 24/7 production availability, using GitHub Actions for continuous integration with strict type checking and automated test execution."
+    "Tiered access control: owners defined only through an environment variable, administrators synced in real time, new groups gated behind owner approval, and per-group and global command configuration.",
+    "Weekly LLM-generated group summaries with swappable providers (Gemini, OpenAI or OpenAI-compatible APIs), storing messages only for opted-in groups and expiring them after 14 days.",
+    "Containerized with Docker and deployed 24/7 on Railway, with GitHub Actions CI (strict type checking and 442 tests on Bun's test runner) on every push and pull request to main."
+  ),
+
+  "Shiori",
+  "https://github.com/MacheroKiller/shiori",
+  "2026",
+  list(
+    "Asynchronous Rust service (Tokio) that tracks new anime releases and notifies through Telegram only those not reported before; a learning project in development.",
+    "PostgreSQL persistence with SQLx and a database-backed notification queue processed by a worker that retries on rate limits and network errors.",
+    "Startup split into configuration, dependency injection and a runner that orchestrates the concurrent synchronization and notification loops."
   ),
 
   "sprint-reporter",
   "https://github.com/MacheroKiller/sprint-reporter",
   "2026",
-
   list(
-    "Python-based CLI that connects to the Taiga API and generates sprint progress reports using locally hosted large language models through Ollama.",
-    "Designed an AI pipeline independent of paid cloud APIs, including content preprocessing and context optimization for improved LLM performance."
+    "Python CLI that connects to the Taiga API and synthesizes the user stories of a range of sprints into a progress report, using a local language model through Ollama by default (Gemini as an optional provider).",
+    "Designed a pipeline with no dependency on paid cloud APIs, cleaning story content to optimize the context sent to the model."
   )
 )
