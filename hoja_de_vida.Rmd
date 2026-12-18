@@ -1,0 +1,81 @@
+---
+name: "Amin Esteban"
+surname: "Barbosa Vargas"
+address: "Cartagena, Colombia"
+position: "Systems and Computer Engineering"
+phone: "+57 3244972472"
+email: "stevan1533@gmail.com"
+github: "MacheroKiller"
+date: "`r format(Sys.time(), '%B %Y')`"
+#headcolor: "414141"
+aboutme: "Software Engineer with experience developing backend and frontend applications in production environments using Spring Boot, Angular, and relational databases. As a personal initiative, I build AI-powered automation tools by integrating locally hosted large language models (LLMs) into real-world workflows, and maintain production-ready applications such as bots and command-line tools supported by CI/CD pipelines. Comfortable working in Linux environments (daily Arch Linux user), with a strong focus on building maintainable, scalable, and well-documented software."
+lang: en
+docname: "Hoja de Vida"
+output: vitae::awesomecv
+---
+
+```{r setup, include=FALSE}
+require(vitae)
+require(xfun)
+require(magrittr)
+require(dplyr)
+require(tibble)
+
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+
+source("data/data_en.R")
+```
+
+
+# Professional Experience
+
+```{r work}
+work %>%
+  detailed_entries(
+    with = company,
+    what = role,
+    when = dates,
+    where = location,
+    why = details,
+  )
+```
+
+
+# Skills
+
+```{r skills}
+skills %>%
+  detailed_entries(
+    with = area,
+    what = skills,
+  )
+```
+
+
+# Education
+
+```{r education}
+education %>%
+  detailed_entries(
+    with = uni,
+    what = degree,
+    when = dates,
+    where = location,
+    why = details,
+  )
+```
+
+# Projects
+
+```{r projects}
+projects %>%
+  mutate(name = sprintf("[%s](%s)", name, url)) %>%
+  detailed_entries(
+    with = name,
+    when = year,
+    why = details,
+  )
+```
+
+
+

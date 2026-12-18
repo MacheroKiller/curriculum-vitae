@@ -1,0 +1,11 @@
+# R session files
+.RData
+.Rhistory
+.Rproj.user/
+
+# Build artifacts (render output)
+*.pdf
+*.tex
+*.log
+*.aux
+*.out

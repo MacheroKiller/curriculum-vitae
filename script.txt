@@ -1,0 +1,1 @@
+Rscript - e "rmarkdown::render('hoja_de_vida.Rmd')" // Script to render the .Rmd
