@@ -8,7 +8,7 @@ email: "stevan1533@gmail.com"
 github: "MacheroKiller"
 date: "`r paste(c('enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre')[as.integer(format(Sys.Date(), '%m'))], format(Sys.Date(), '%Y'))`"
 #headcolor: "414141"
-aboutme: "Ingeniero de software con experiencia desarrollando aplicaciones backend y frontend en entornos productivos con Spring Boot, Angular y bases de datos relacionales. Por iniciativa propia mantengo un ecosistema de portafolio autoalojado y un bot de WhatsApp disponible 24/7, ambos desplegados con pipelines de CI/CD en GitHub Actions, y desarrollo herramientas de automatización que integran modelos de lenguaje, incluidos modelos locales, en flujos de trabajo reales. Cómodo en entornos Linux (usuario diario de Arch Linux), con foco en software mantenible, escalable y bien documentado."
+aboutme: "Ingeniero de software con experiencia desarrollando aplicaciones backend y frontend en entornos productivos con Spring Boot, Angular y bases de datos relacionales. Por iniciativa propia mantengo un ecosistema de portafolio autoalojado, que incluye un gestor de proyectos integrado con asistentes de IA vía MCP, y un bot de WhatsApp disponible 24/7, ambos desplegados con pipelines de CI/CD en GitHub Actions, y desarrollo herramientas de automatización que integran modelos de lenguaje, incluidos modelos locales, en flujos de trabajo reales. Cómodo en entornos Linux (usuario diario de Arch Linux), con foco en software mantenible, escalable y bien documentado."
 lang: es
 docname: "Hoja de Vida"
 output: vitae::awesomecv

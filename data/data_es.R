@@ -25,9 +25,10 @@ skills <- tibble::tribble(
   "Bases de datos", "PostgreSQL, MySQL, Oracle (PL/SQL), MongoDB.",
   "DevOps", "GitHub Actions, GitLab CI/CD, Tailscale, Cloudflare Tunnel.",
   "Observabilidad", "Prometheus, Grafana, Loki.",
-  "Frameworks de Java", "Spring Boot, Flyway.",
+  "Frameworks de Java", "Spring Boot, Spring AI, Flyway.",
   "Frameworks de TypeScript", "Angular, Nx, Bun.",
-  "IA / LLM", "Ollama (modelos locales), APIs de Gemini y OpenAI.",
+  "IA / LLM", "Model Context Protocol (MCP), Ollama (modelos locales), APIs de Gemini y OpenAI.",
+  "Pruebas", "Playwright, Testcontainers, Bun test.",
   "Otros", "Git, LaTeX, APIs REST."
 )
 
@@ -46,14 +47,24 @@ education <- tibble::tribble(
 projects <- tibble::tribble(
   ~name, ~url, ~year, ~details,
 
+  "TeamFlow",
+  "https://teamflow.amuryllis.com",
+  "2026",
+  list(
+    "Gestor de proyectos y sprints publicado y abierto al registro: tablero Kanban con arrastrar y soltar, backlog, sprints con reporte al cerrarlos y espacios de trabajo con miembros; primer proyecto satélite de Mephisto Hub.",
+    "Servidor MCP con Spring AI para que asistentes de IA lean, editen, muevan y reporten historias; lo que crea un asistente queda como propuesta hasta que una persona la acepta.",
+    "Tableros en vivo: los cambios de otros usuarios aparecen sin recargar, con historial de quién cambió qué y opción de deshacer; al guardar solo se reemplazan los campos editados, sin pisar cambios ajenos.",
+    "API versionada (/api/v1) con tokens personales, límites por cuenta e IP y documentación OpenAPI; backend en Spring Boot (Java 21) con PostgreSQL, Flyway y pruebas con Testcontainers, y frontend en Angular con pruebas de navegador en Playwright."
+  ),
+
   "Mephisto Hub",
   "https://github.com/MacheroKiller/mephisto-hub",
   "2026",
   list(
-    "Portafolio personal construido como un ecosistema de aplicaciones independientes, con un Hub central que actúa como registro y punto de entrada hacia cada proyecto satélite (el primero, TeamFlow, en desarrollo).",
-    "Monorepo en Nx con Angular (standalone, signals, zoneless) y Angular Material (tema M3), con una librería de diseño compartida entre el Hub y sus proyectos satélite; el rediseño visual del Hub está en curso.",
+    "Portafolio personal construido como un ecosistema de aplicaciones independientes, con un Hub central que actúa como registro y punto de entrada hacia cada proyecto satélite (el primero, TeamFlow).",
+    "Monorepo en Nx con Angular (standalone, signals, zoneless) y una base de diseño compartida entre el Hub y TeamFlow; el Hub presenta cada sección como una pantalla completa con rutas diferidas, transiciones y tema claro/oscuro.",
     "Backends independientes en Spring Boot (Java 21) con PostgreSQL, migraciones con Flyway y autenticación JWT, cada uno con su propio pipeline de despliegue.",
-    "Infraestructura autogestionada en un servidor propio (Raspberry Pi 5): imágenes linux/arm64 construidas en GitHub Actions y desplegadas vía Tailscale, acceso público por Cloudflare Tunnel sin abrir puertos, observabilidad con Prometheus/Grafana/Loki y backups diarios de PostgreSQL con restauración probada."
+    "Infraestructura autogestionada en un servidor propio (Raspberry Pi 5): imágenes linux/arm64 construidas en GitHub Actions y desplegadas vía Tailscale, acceso público por Cloudflare Tunnel sin abrir puertos, puertos publicados solo en localhost, observabilidad con Prometheus/Grafana/Loki y backups diarios de PostgreSQL con restauración probada."
   ),
 
   "stark-bot",
@@ -63,7 +74,7 @@ projects <- tibble::tribble(
     "Bot de WhatsApp construido con Baileys y Bun, con persistencia en MongoDB (driver nativo) y sistema de comandos extensible.",
     "Control de acceso por niveles: propietarios definidos solo por variable de entorno, administradores sincronizados en tiempo real, grupos nuevos sujetos a aprobación y configuración de comandos por grupo y global.",
     "Resúmenes semanales por grupo generados con LLM, con proveedores intercambiables (Gemini, OpenAI o APIs compatibles) y mensajes guardados solo en grupos que lo activan, con expiración a los 14 días.",
-    "Contenerizado con Docker y desplegado 24/7 en Railway, con CI en GitHub Actions (type-checking estricto y 442 tests con el runner de Bun) en cada push y pull request a main."
+    "Contenerizado con Docker y desplegado 24/7 en Railway, con CI en GitHub Actions (type-checking estricto, ESLint, Prettier y 442 tests con el runner de Bun) en cada push y pull request a main."
   ),
 
   "Shiori",
